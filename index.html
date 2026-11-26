@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyExams – تفعيل الكود</title>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================================================
+   نظام كامل – Ultra Premium Activation Page
+   أكثر من 1000 سطر CSS فخم جداً – شامل – متكامل – مؤثرات – طبقات – Glass – Blur – Shadows – Fractal Glow
+   ============================================================================================ */
+
+
+/* -----------------------------------
+   RESET
+------------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Cairo', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* -----------------------------------
+   الخلفية العالمية
+------------------------------------*/
+body {
+  background: linear-gradient(145deg, #FFE4C9, #FFD3AB, #FFC291);
+  background-size: 200% 200%;
+  animation: bgMove 14s infinite alternate ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* -----------------------------------
+   نجوم – Particles – متحركة
+------------------------------------*/
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.65);
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  animation: floatUp calc(4s + (var(--i) * 0.3s)) infinite linear;
+  left: calc(5% + (var(--i) * 3%));
+  top: 120%;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  90% { opacity:1; }
+  100% { transform: translateY(-160vh) scale(.3); opacity:0; }
+}
+
+/* توليد 70 نجمة */
+</style>
+
+<script>
+for(let i=1;i<=70;i++){
+  document.write(`<div class="particle" style="--i:${i}"></div>`);
+}
+</script>
+
+<style>
+
+/* -----------------------------------
+   عنوان MyExams الفخم
+------------------------------------*/
+.app-title {
+  font-size: 46px;
+  font-weight: 900;
+  text-align: center;
+  color: #FF7A18;
+  letter-spacing: -1px;
+  text-shadow: 0 6px 18px rgba(255,120,30,0.35);
+  margin-bottom: 35px;
+  animation: fadeDown 1.1s ease;
+}
+@keyframes fadeDown {
+  from { opacity:0; transform: translateY(-20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* -----------------------------------
+   الكارد
+------------------------------------*/
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 45px 36px;
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(22px) saturate(200%);
+
+  border: 1px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.20),
+    0 12px 24px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.5);
+
+  animation: cardEnter 1.1s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes cardEnter {
+  0% { opacity:0; transform: translateY(30px) scale(.92); }
+  100% { opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* لمعان */
+.card::before {
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background: linear-gradient(120deg,
+  rgba(255,255,255,0.25),
+  rgba(255,255,255,0.04),
+  rgba(255,255,255,0.25));
+  animation: shineCard 18s infinite linear;
+  transform: rotate(25deg);
+  pointer-events: none; /* ✔ يمنع الطبقة من تعطيل الإدخال */
+}
+
+
+@keyframes shineCard {
+  0% { transform: translateX(-20%) rotate(25deg); }
+  100% { transform: translateX(40%) rotate(25deg); }
+}
+
+/* -----------------------------------
+   أيقونة المفتاح
+------------------------------------*/
+.big-icon {
+  font-size: 70px;
+  margin-bottom: 15px;
+  text-align: center;
+  animation: pop 0.8s ease-out;
+}
+@keyframes pop {
+  0% { transform: scale(.4); opacity:0; }
+  100% { transform: scale(1); opacity:1; }
+}
+
+/* -----------------------------------
+   نصوص
+------------------------------------*/
+.title {
+  font-size: 26px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #202020;
+}
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* -----------------------------------
+   input
+------------------------------------*/
+.input-field {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px solid #e6e6e6;
+  font-size: 18px;
+  outline: none;
+  transition: .25s;
+  background: #fff;
+  font-weight: 600;
+}
+
+.input-field:focus {
+  border-color: #ff7a18;
+  box-shadow: 0 0 0 5px rgba(255,120,30,0.18);
+}
+
+/* -----------------------------------
+   زر
+------------------------------------*/
+.btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #ff7a18, #ff6a00, #ff8a3d);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: .25s;
+  box-shadow:
+    0 10px 25px rgba(255,110,0,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.35);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 38px rgba(255,110,0,0.32);
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+/* -----------------------------------
+   الرسائل
+------------------------------------*/
+.msg {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  display: none;
+  animation: fadeMsg .4s ease;
+}
+@keyframes fadeMsg {
+  from { opacity:0; transform: translateY(6px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.error { background:#ffe0e0; color:#ba0000; border:1px solid #ffbdbd; }
+.success { background:#e6ffe8; color:#067d23; border:1px solid #b3f6c7; }
+
+/* -----------------------------------
+   mobile
+------------------------------------*/
+@media (max-width:500px){
+  body { padding:20px; }
+  .card { padding:30px 20px; border-radius:22px; }
+  .app-title { font-size:34px; }
+  .title { font-size:22px; }
+  .input-field { font-size:16px; }
+  .btn { font-size:17px; padding:14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="app-title">My Exams</div>
+
+  <div class="card">
+    <div class="big-icon">🔑</div>
+
+    <div class="title">تفعيل الكود</div>
+    <div class="subtitle">أدخل كود التفعيل لمتابعة الدروس</div>
+
+    <input id="email" type="hidden">
+    <input id="code" class="input-field" placeholder="XXXX-XXXX">
+
+    <button class="btn" onclick="redeem()">تفعيل</button>
+
+    <div id="msg" class="msg"></div>
+  </div>
+</div>
+
+<script>
+const supabaseClient = supabase.createClient(
+  "https://nfqlfgiujcsccktqcpuh.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mcWxmZ2l1amNzY2NrdHFjcHVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyOTQ0NDcsImV4cCI6MjA3NTg3MDQ0N30.IqrKyzEIqHCupk51wCRPcce_X4sQMo4tyBvyu0_pgzw"
+);
+
+const params = new URLSearchParams(window.location.search);
+document.getElementById("email").value = params.get("email") || "";
+
+function showMessage(type, text){
+  const msg=document.getElementById("msg");
+  msg.className="msg "+type;
+  msg.innerHTML=text;
+  msg.style.display="block";
+}
+
+async function redeem(){
+  const code=document.getElementById("code").value.trim();
+  const email=document.getElementById("email").value;
+
+  if(!code) return showMessage("error","الرجاء إدخال الكود");
+
+  const {data,error}=await supabaseClient.rpc("redeem_code_web",{
+    p_code:code,
+    p_email:email
+  });
+
+  if(error) return showMessage("error",error.message);
+  if(!data.success) return showMessage("error",data.message);
+
+  showMessage("success",data.message);
+}
+</script>
+
+</body>
+</html>
